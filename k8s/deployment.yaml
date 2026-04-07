@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mini-anketa
+  template:
+    metadata:
+      labels:
+        app: mini-anketa
+    spec:
+      containers:
+      - name: mini-anketa
+        image: python:3.9-slim
+        ports:
+        - containerPort: 8000
+        env:
+        - name: QUESTIONS
+          value: "What is your name?;What is your quest?;What is your favorite color?"
