@@ -14,9 +14,11 @@ spec:
     spec:
       containers:
       - name: mini-anketa
-        image: python:3.9-slim
+        # Replace with your actual image name and tag
+        image: mini-anketa:latest
+        # imagePullPolicy: IfNotPresent is useful for local development
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8000
-        env:
-        - name: QUESTIONS
-          value: "What is your name?;What is your quest?;What is your favorite color?"
+        # In a real-world scenario, you would mount a ConfigMap here
+        # with the contents of your .env file.

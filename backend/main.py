@@ -20,7 +20,7 @@ class Answer(BaseModel):
 
 # Questions from environment variables, plus the mandatory name question.
 BASE_QUESTIONS = os.getenv("QUESTIONS", "What is your quest?;What is your favorite color?").split(';')
-QUESTIONS = ["What is your name?"] + BASE_QUESTIONS
+QUESTIONS = ["Как тебя зовут?"] + BASE_QUESTIONS
 
 @app.get("/questions")
 def get_questions():
@@ -28,8 +28,8 @@ def get_questions():
 
 @app.post("/answers")
 def post_answers(answers: List[Answer]):
-    if not answers or answers[0].question != "What is your name?":
-        raise HTTPException(status_code=400, detail="First question must be 'What is your name?'")
+    if not answers or answers[0].question != "Как тебя зовут?":
+        raise HTTPException(status_code=400, detail="First question must be 'Как тебя зовут?'")
 
     username = answers[0].answer
     if not username:
